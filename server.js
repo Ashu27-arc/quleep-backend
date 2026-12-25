@@ -15,7 +15,7 @@ const PORT = process.env.PORT || 5000;
 // CORS configuration
 const allowedOrigins = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
-  : ['http://localhost:5173', 'http://127.0.0.1:5173'];
+  : ['http://localhost:5173', 'http://127.0.0.1:5173', 'https://quleep-backend-r67e.onrender.com'];
 
 app.use(
   cors({
