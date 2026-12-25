@@ -12,25 +12,10 @@ const { UPLOADS_DIR } = require('./middleware/upload');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS configuration
-const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim())
-  : [
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'https://quleep-backend-r67e.onrender.com',
-      'https://quleep-frontend-three.vercel.app',
-    ];
-
+// CORS configuration (allow all origins globally)
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes('*') || allowedOrigins.includes(origin)) {
-        callback(null, true);
-      } else {
-        callback(new Error(`CORS blocked for origin: ${origin}`));
-      }
-    },
+    origin: true,
     credentials: true,
   })
 );
